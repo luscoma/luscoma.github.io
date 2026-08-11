@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>luscoma — projects</title>
+<meta name="description" content="A small index of Alex Lusco's GitHub Pages projects.">
+<style>
+  :root {
+    --bg: #282a36;
+    --bg-alt: #21222c;
+    --current-line: #44475a;
+    --selection: #44475a;
+    --fg: #f8f8f2;
+    --comment: #6272a4;
+    --cyan: #8be9fd;
+    --green: #50fa7b;
+    --orange: #ffb86c;
+    --pink: #ff79c6;
+    --purple: #bd93f9;
+    --red: #ff5555;
+    --yellow: #f1fa8c;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--fg);
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-image:
+      radial-gradient(circle at 15% 20%, rgba(189, 147, 249, 0.08), transparent 40%),
+      radial-gradient(circle at 85% 0%, rgba(255, 121, 198, 0.07), transparent 45%),
+      radial-gradient(circle at 50% 100%, rgba(139, 233, 253, 0.06), transparent 40%);
+  }
+
+  main {
+    flex: 1;
+    width: 100%;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 4rem 1.5rem 3rem;
+  }
+
+  header {
+    margin-bottom: 3rem;
+  }
+
+  .kicker {
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    color: var(--green);
+    font-size: 0.9rem;
+    letter-spacing: 0.04em;
+  }
+
+  .kicker::before {
+    content: "$ ";
+    color: var(--comment);
+  }
+
+  h1 {
+    margin: 0.6rem 0 0.6rem;
+    font-size: clamp(1.9rem, 4vw, 2.6rem);
+    font-weight: 700;
+    color: var(--fg);
+  }
+
+  h1 .accent {
+    color: var(--purple);
+  }
+
+  header p.lede {
+    margin: 0;
+    color: var(--comment);
+    font-size: 1.05rem;
+    max-width: 60ch;
+    line-height: 1.6;
+  }
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 1.25rem;
+  }
+
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg-alt);
+    border: 1px solid var(--current-line);
+    border-radius: 12px;
+    padding: 1.5rem;
+    color: var(--fg);
+    transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .card:hover {
+    transform: translateY(-3px);
+    border-color: var(--accent, var(--purple));
+    box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.6);
+  }
+
+  .card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.65rem;
+  }
+
+  .card-icon {
+    font-size: 1.6rem;
+    line-height: 1;
+    filter: drop-shadow(0 0 12px rgba(0,0,0,0.4));
+  }
+
+  .card h2 {
+    margin: 0 0 0.5rem;
+    font-size: 1.15rem;
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    word-break: break-word;
+  }
+
+  .card h2 a {
+    color: var(--accent, var(--purple));
+    text-decoration: none;
+  }
+
+  /* Stretches the repo-name link over the whole card, so the entire
+     card is clickable while staying valid HTML (no nested anchors). */
+  .card h2 a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    z-index: 1;
+  }
+
+  .card:hover h2 a,
+  .card h2 a:focus-visible {
+    text-decoration: underline;
+  }
+
+  .card h2 a:focus-visible::after {
+    outline: 2px solid var(--accent, var(--purple));
+    outline-offset: 2px;
+  }
+
+  .card p {
+    margin: 0 0 1.1rem;
+    color: #d9dae3;
+    font-size: 0.95rem;
+    line-height: 1.55;
+    flex: 1;
+  }
+
+  .card-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-size: 0.8rem;
+  }
+
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--current-line);
+    color: var(--comment);
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  }
+
+  .tag .dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--lang-color, var(--comment));
+  }
+
+  .go {
+    color: var(--accent, var(--purple));
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+  }
+
+  .card .go svg {
+    width: 14px;
+    height: 14px;
+    transition: transform 0.15s ease;
+  }
+
+  .card:hover .go svg {
+    transform: translate(2px, -2px);
+  }
+
+  .source-link {
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+    color: var(--comment);
+    z-index: 2;
+  }
+
+  .source-link:hover {
+    color: var(--fg);
+  }
+
+  .source-link svg {
+    width: 18px;
+    height: 18px;
+    display: block;
+  }
+
+  /* per-card accent colors */
+  .card--monitor { --accent: var(--green); }
+  .card--breaker { --accent: var(--orange); }
+  .card--walkpad { --accent: var(--cyan); }
+
+  footer {
+    border-top: 1px solid var(--current-line);
+    padding: 1.5rem;
+    text-align: center;
+    color: var(--comment);
+    font-size: 0.85rem;
+  }
+
+  footer a {
+    color: var(--pink);
+    text-decoration: none;
+  }
+
+  footer a:hover {
+    text-decoration: underline;
+  }
+
+  footer .swatches {
+    display: inline-flex;
+    gap: 4px;
+    vertical-align: middle;
+    margin: 0 0.4rem;
+  }
+
+  footer .swatches span {
+    width: 9px;
+    height: 9px;
+    border-radius: 2px;
+    display: inline-block;
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="kicker">whoami</div>
+    <h1>Alex Lusco's <span class="accent">Projects</span></h1>
+    <p class="lede">
+      A short list of small apps I've built and host for free on GitHub Pages.
+      Each one is a single static site with no backend — click through to use it,
+      or peek at the source.
+    </p>
+  </header>
+
+  <section class="cards">
+    <article class="card card--monitor">
+      <a class="source-link" href="https://github.com/luscoma/one-page-baby-monitor" target="_blank" rel="noopener" aria-label="View one-page-baby-monitor source on GitHub">
+        <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+      </a>
+      <div class="card-top">
+        <span class="card-icon" aria-hidden="true">👶</span>
+      </div>
+      <h2><a href="https://luscoma.github.io/one-page-baby-monitor/" target="_blank" rel="noopener">one-page-baby-monitor</a></h2>
+      <p>Wi-Fi baby monitor app — turns two phones into a private audio monitor over WebRTC. Audio streams peer-to-peer between devices, no app install, no account, no server in the middle.</p>
+      <div class="card-meta">
+        <span class="tag"><span class="dot" style="--lang-color: var(--purple);"></span>TypeScript</span>
+        <span class="go">Open App
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>
+        </span>
+      </div>
+    </article>
+
+    <article class="card card--breaker">
+      <a class="source-link" href="https://github.com/luscoma/breaker-panel-builder" target="_blank" rel="noopener" aria-label="View breaker-panel-builder source on GitHub">
+        <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+      </a>
+      <div class="card-top">
+        <span class="card-icon" aria-hidden="true">🔌</span>
+      </div>
+      <h2><a href="https://luscoma.github.io/breaker-panel-builder/" target="_blank" rel="noopener">breaker-panel-builder</a></h2>
+      <p>Smart breaker panel web app — drag-and-drop planner for a 48-slot electrical panel. Lay out circuits, label them by room, and share a design via a URL-encoded link.</p>
+      <div class="card-meta">
+        <span class="tag"><span class="dot" style="--lang-color: var(--orange);"></span>TypeScript</span>
+        <span class="go">Open App
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>
+        </span>
+      </div>
+    </article>
+
+    <article class="card card--walkpad">
+      <a class="source-link" href="https://github.com/luscoma/walkpad-remote" target="_blank" rel="noopener" aria-label="View walkpad-remote source on GitHub">
+        <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+      </a>
+      <div class="card-top">
+        <span class="card-icon" aria-hidden="true">🚶</span>
+      </div>
+      <h2><a href="https://luscoma.github.io/walkpad-remote/" target="_blank" rel="noopener">walkpad-remote</a></h2>
+      <p>WalkingPad C2 Web Bluetooth controller — connects directly to a KingSmith WalkingPad C2 treadmill to control speed, start/stop the belt, and watch live stats.</p>
+      <div class="card-meta">
+        <span class="tag"><span class="dot" style="--lang-color: var(--cyan);"></span>HTML</span>
+        <span class="go">Open App
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>
+        </span>
+      </div>
+    </article>
+  </section>
+</main>
+
+<footer>
+  <span>
+    <span class="swatches" aria-hidden="true">
+      <span style="background: var(--pink);"></span>
+      <span style="background: var(--purple);"></span>
+      <span style="background: var(--cyan);"></span>
+      <span style="background: var(--green);"></span>
+    </span>
+    Themed with <a href="https://draculatheme.com/" target="_blank" rel="noopener">Dracula</a>
+    &middot; <a href="https://github.com/luscoma" target="_blank" rel="noopener">@luscoma on GitHub</a>
+  </span>
+</footer>
+</body>
+</html>
